@@ -85,7 +85,7 @@ export default function SplitSong() {
         }} />
         <button type="submit" data-tool-submit data-tool-primary disabled={!file || busy}>{busy ? 'Splitting…' : contract.title}</button>
       </div>
-      <p className="split-hint">MP3 or WAV. The first split downloads the model; your song stays on this device.</p>
+      <p className="split-hint">First split downloads 84 MB. Audio stays here.</p>
     </form>
     {busy && <div className="split-progress" data-tool-output data-state="working"><p role="status">{stage}</p><progress aria-label="Separation progress" max={100} value={progress} /></div>}
     {error && <p role="alert" data-tool-output={!tracks ? true : undefined} data-state={!tracks ? "error" : undefined}>{error}</p>}

@@ -39,7 +39,8 @@ export const splitSong: CapabilityRunner = async ({ song }, { signal, onProgress
     worker.onmessage = ({ data }: MessageEvent<Reply>) => {
       if ('error' in data) finish({ status: 'error', message: data.error });
       else if ('progress' in data) onProgress?.(data.progress, data.stage);
-      else finish({ status: 'success', files: {
+      else if (data.vocals instanceof ArrayBuffer && data.vocals.byteLength > 44 &&
+               data.instrumental instanceof ArrayBuffer && data.instrumental.byteLength > 44) finish({ status: 'success', files: {
         vocals: new Blob([data.vocals], { type: 'audio/wav' }),
         instrumental: new Blob([data.instrumental], { type: 'audio/wav' }),
       } });
