@@ -1,3 +1,4 @@
+import { contact } from './backend/contact.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -112,10 +113,16 @@ export function cacheControlFor(pathname, status) {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    const previewHeaders = env.SHIPSITE_ENVIRONMENT === "preview" ? {"X-Robots-Tag":"noindex, nofollow"} : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { ...previewHeaders, Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (env.SHIPSITE_ENVIRONMENT === 'production' && url.hostname.endsWith('.workers.dev') && env.NEXT_PUBLIC_SITE_URL && new URL(env.NEXT_PUBLIC_SITE_URL).host !== url.host) return Response.redirect(new URL(url.pathname + url.search, env.NEXT_PUBLIC_SITE_URL), 301);
+    if (url.pathname === '/api/_site/contact') return contact(request, env.DB);
+    if (/^(GET|HEAD)$/.test(request.method) && !url.pathname.startsWith('/api/') && !url.pathname.split('/').pop().includes('.') && !url.pathname.endsWith('/')) return new Response(null,{status:308,headers:{Location:url.origin+url.pathname+'/'+url.search,...previewHeaders}});
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
+    if(env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at

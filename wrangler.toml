@@ -61,3 +61,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-79e39082-8c7-vocal-isolator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "vocal-isolator-79e39082-preview"
+database_id = "a13afb7a-42b1-4257-be17-67f97e88bac2"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vocal-isolator-79e39082-production"
+database_id = "f75720b3-a03c-4797-bfd2-972d651e256d"
