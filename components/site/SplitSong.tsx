@@ -83,7 +83,7 @@ export default function SplitSong() {
           setError('');
           setFile(event.target.files?.[0]);
         }} />
-        <button type="submit" data-tool-submit disabled={!file || busy}>{busy ? 'Splitting…' : contract.title}</button>
+        <button type="submit" data-tool-submit data-tool-primary disabled={!file || busy}>{busy ? 'Splitting…' : contract.title}</button>
       </div>
       <p className="split-hint">MP3 or WAV. The first split downloads the model; your song stays on this device.</p>
     </form>
