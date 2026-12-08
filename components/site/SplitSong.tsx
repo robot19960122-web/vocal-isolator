@@ -1,11 +1,11 @@
 'use client';
 
+import { capabilityRunners, splitSongContract as contract } from '../../lib/capabilities';
+
 import { useEffect, useRef, useState } from 'react';
 
+const [input] = contract.inputs;
 type Tracks = { vocals: string; instrumental: string };
-type Reply = { progress: number; stage: string } | { vocals: ArrayBuffer; instrumental: ArrayBuffer } | { error: string };
-const rate = 44100;
-
 export default function SplitSong() {
   const [file, setFile] = useState<File>();
   const [busy, setBusy] = useState(false);
@@ -15,7 +15,7 @@ export default function SplitSong() {
   const [tracks, setTracks] = useState<Tracks>();
   const [stem, setStem] = useState<keyof Tracks>('vocals');
   const [playing, setPlaying] = useState(false);
-  const active = useRef<Worker | null>(null);
+  const active = useRef<AbortController | null>(null);
   const urls = useRef<Tracks | null>(null);
   const player = useRef<HTMLAudioElement>(null);
   const seek = useRef<number | null>(null);
@@ -28,7 +28,7 @@ export default function SplitSong() {
   }
 
   useEffect(() => () => {
-    active.current?.terminate();
+    active.current?.abort();
     clearTracks();
   }, []);
 
@@ -39,75 +39,56 @@ export default function SplitSong() {
     setPlaying(false);
     setError('');
     setBusy(true);
-    setStage('Reading your song');
+    setStage(contract.states.working);
     setProgress(0);
-    function fail(message: string) {
-      active.current?.terminate();
-      active.current = null;
-      setBusy(false);
-      setError(message);
-    }
+    const job = new AbortController();
+    active.current = job;
     try {
-      const context = new AudioContext({ sampleRate: rate });
-      let decoded: AudioBuffer;
-      try {
-        decoded = await context.decodeAudioData(await file.arrayBuffer());
-      } catch {
-        fail('This file could not be read. Choose a playable MP3 or WAV.');
+      const result = await capabilityRunners[contract.id]({ [input.id]: file }, {
+        params: contract.params,
+        signal: job.signal,
+        onProgress(percent, currentStage) {
+          setProgress(percent);
+          setStage(currentStage);
+        },
+      });
+      if (job.signal.aborted) return;
+      const vocals = result.files?.vocals;
+      const instrumental = result.files?.instrumental;
+      if (result.status !== 'success' || !vocals || !instrumental) {
+        setError(result.message || contract.states.error);
         return;
-      } finally {
-        await context.close();
       }
-      if (!decoded.length) {
-        fail('This file does not contain any audio. Choose another MP3 or WAV.');
-        return;
-      }
-      const left = decoded.getChannelData(0).slice();
-      const right = decoded.getChannelData(decoded.numberOfChannels > 1 ? 1 : 0).slice();
-      const worker = new Worker('/runtime/demucs/split.mjs', { type: 'module' });
-      active.current = worker;
-      worker.onerror = () => fail('Separation could not start on this device. Try again in an up-to-date browser.');
-      worker.onmessage = ({ data }: MessageEvent<Reply>) => {
-        if ('error' in data) return fail(data.error);
-        if ('progress' in data) {
-          setProgress(data.progress);
-          setStage(data.stage);
-          return;
-        }
-        const result = {
-          vocals: URL.createObjectURL(new Blob([data.vocals], { type: 'audio/wav' })),
-          instrumental: URL.createObjectURL(new Blob([data.instrumental], { type: 'audio/wav' })),
-        };
-        urls.current = result;
-        setStem('vocals');
-        setTracks(result);
-        setBusy(false);
-        worker.terminate();
-        active.current = null;
-      };
-      setStage('Loading the separation model');
-      worker.postMessage({ left, right, rate }, [left.buffer, right.buffer]);
+      const next = { vocals: URL.createObjectURL(vocals), instrumental: URL.createObjectURL(instrumental) };
+      urls.current = next;
+      setStem('vocals');
+      setTracks(next);
     } catch {
-      fail('This device could not prepare the song. Try a shorter MP3 or WAV.');
+      if (!job.signal.aborted) setError('This device could not prepare the song. Try a shorter MP3 or WAV.');
+    } finally {
+      if (!job.signal.aborted) {
+        active.current = null;
+        setBusy(false);
+      }
     }
   }
 
-  return <section id="split-song" className="split-song" aria-label="Split song">
+  return <section id={contract.id} className="split-song" data-tool-id={contract.id} data-capability={contract.id} data-operation={contract.operation} aria-label={contract.title}>
     <form onSubmit={event => { event.preventDefault(); void split(); }}>
-      <label htmlFor="split-song-file">Choose file</label>
+      <label htmlFor="split-song-file">{input.label}</label>
       <div className="split-controls">
-        <input id="split-song-file" type="file" name="song" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" disabled={busy} onChange={event => {
+        <input id="split-song-file" type="file" name={input.id} data-tool-input={input.id} required={input.required} accept={input.accept.join(',')} disabled={busy} onChange={event => {
           clearTracks();
           setTracks(undefined);
           setError('');
           setFile(event.target.files?.[0]);
         }} />
-        <button type="submit" disabled={!file || busy}>{busy ? 'Splitting…' : 'Split song'}</button>
+        <button type="submit" data-tool-submit disabled={!file || busy}>{busy ? 'Splitting…' : contract.title}</button>
       </div>
       <p className="split-hint">MP3 or WAV. The first split downloads the model; your song stays on this device.</p>
     </form>
-    {busy && <div className="split-progress"><p role="status">{stage}</p><progress aria-label="Separation progress" max={100} value={progress} /></div>}
-    {error && <p role="alert">{error}</p>}
+    {busy && <div className="split-progress" data-tool-output data-state="working"><p role="status">{stage}</p><progress aria-label="Separation progress" max={100} value={progress} /></div>}
+    {error && <p role="alert" data-tool-output={!tracks ? true : undefined} data-state={!tracks ? "error" : undefined}>{error}</p>}
     {tracks && <div className="split-result" data-tool-output data-state="success">
       <div className="split-controls" role="group" aria-label="Preview track">
         {(['vocals', 'instrumental'] as const).map(key => <button key={key} type="button" aria-pressed={stem === key} onClick={() => {
@@ -130,8 +111,8 @@ export default function SplitSong() {
         }
       }} />
       <div className="split-controls">
-        <a href={tracks.vocals} download="vocals.wav">Download vocals WAV</a>
-        <a href={tracks.instrumental} download="instrumental.wav">Download instrumental WAV</a>
+        <a href={tracks.vocals} download={contract.outputs[0].downloadName}>{contract.outputs[0].label}</a>
+        <a href={tracks.instrumental} download={contract.outputs[1].downloadName}>{contract.outputs[1].label}</a>
       </div>
     </div>}
   </section>;

@@ -58,6 +58,8 @@ export type Dataset = { columns: string[]; rows: DatasetRow[]; lastCheckedAt?: s
 export type CapabilityRunContext = {
   params: Record<string, string | number | boolean | string[]>;
   dataset?: Dataset;
+  signal?: AbortSignal;
+  onProgress?: (progress: number, stage: string) => void;
 };
 
 export type CapabilityResult = {
@@ -65,6 +67,7 @@ export type CapabilityResult = {
   message?: string;
   detail?: string;
   diagnostics?: { label: string; value: string }[];
+  files?: Record<string, Blob>;
   file?: { url: string; name: string; bytes: number; mimeType: string };
   text?: string;
   value?: { label: string; value: string; status?: string };
