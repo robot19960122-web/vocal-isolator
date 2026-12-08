@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-08T12:59:29.097Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#597756",
+        "#7b9977",
+        "#728e6b",
+        "#698866",
+        "#93ae8b"
+      ],
+      "contentDescription": "A monochrome green 3D scene shows an abstract sculpture of spheres, cylinders, and angular planes on a pedestal against a wall with raised geometric patterns.",
+      "subjectTags": [
+        "abstract sculpture",
+        "geometric shapes",
+        "monochrome green",
+        "3d render",
+        "pedestal"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 96,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-08T12:59:29.097Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-08T12:59:29.097Z"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/vision-manifest.json",
+    "/images/entities/processing.svg",
+    "/images/entities/batch.svg"
+  ],
+  "missing": []
+}

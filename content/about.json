@@ -1,0 +1,50 @@
+{
+  "title": "Vocal Isolator | About",
+  "description": "See how Vocal Isolator separates a song, what you get back, and who runs the site.",
+  "h1": "About Vocal Isolator",
+  "heroText": "A song splitter for singers who need a karaoke backing track and producers who want to work with the vocal on its own.",
+  "ctas": [
+    {
+      "label": "Split a song",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the split works",
+      "body": "Stem separation takes an MP3 or WAV mix and makes two aligned tracks: a vocal and an instrumental. Play either on its own and download each as a WAV file.",
+      "items": [
+        {
+          "title": "On your device",
+          "body": "Free use needs no sign-in and has no daily count. Local processing makes the result in your browser without uploading the file; a device with too little available memory may not finish."
+        },
+        {
+          "title": "On the server",
+          "body": "Each cloud song sends your input to the site's server for a stronger cloud model to process. Cloud songs are only available on [paid plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What it leaves out",
+      "body": "The tool doesn't split the backing track into separate drum, bass, or guitar tracks."
+    },
+    {
+      "id": "owner",
+      "title": "Who runs it",
+      "body": "It's an independent site run by its owner. Use the [contact form](/contact/) to send feedback about a split or suggest a change."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Vocal Isolator",
+    "url": "https://site.example/about/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Isolator"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Isolator",
+  "short_name": "Vocal Isolator",
+  "description": "Split a song into aligned vocals and backing tracks in your browser. Listen and download both WAV files.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f5f2",
+  "theme_color": "#f1f5f2",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

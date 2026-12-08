@@ -1,0 +1,168 @@
+{
+  "title": "Vocal Isolator | Split Vocals from a Song Free",
+  "description": "Vocal Isolator splits a song into vocals and backing on your device for free. Listen to both tracks and download them separately.",
+  "h1": "Vocal Isolator",
+  "heroText": "Vocal Isolator splits a song into aligned vocal and instrumental tracks without an app install. Free use runs on your own device: no sign-in, no daily count, and your file is never uploaded.",
+  "ctas": [
+    {
+      "label": "Split a song",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "workflow",
+      "title": "From song to tracks",
+      "body": "Start with the version you plan to rehearse, so its arrangement carries through to the result.",
+      "steps": [
+        {
+          "title": "Choose your song",
+          "body": "Use a file you have permission to process. If you have both a live take and a studio take, pick the one with the intro and ending you want to practice."
+        },
+        {
+          "title": "Let the split finish",
+          "body": "Free processing can take time. Check the progress in the browser before closing the page."
+        },
+        {
+          "title": "Listen and save",
+          "body": "Play the tracks separately in the audio preview. Download each result as a WAV file. Keep the pair together if you want to line them up again later."
+        }
+      ]
+    },
+    {
+      "id": "audio-example",
+      "title": "Listen like a singer",
+      "body": "Imagine working on a chorus that starts just before the beat. Use that entrance to decide whether each track is useful for practice.",
+      "steps": [
+        {
+          "title": "Check the entrance",
+          "body": "Listen to the acapella, the voice on its own. Focus on where the first syllable lands and whether the consonant is clear enough to copy."
+        },
+        {
+          "title": "Sing over the backing",
+          "body": "Replay that passage on the instrumental and sing the entrance yourself. If a trace of the original vocal is distracting, try a quieter verse and decide whether the track suits your session."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Files and limitations",
+      "body": "Use an MP3 or WAV song file up to 6 minutes long. A streaming link is not a song file you can open here.",
+      "items": [
+        {
+          "title": "Check the source",
+          "body": "If your file won't open, try copying it again. [Browser audio decoding](https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/decodeAudioData) needs the complete file."
+        },
+        {
+          "title": "Check the audio format",
+          "body": "A [WAV file can hold audio encoded in different ways](https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml). If your player opens it but the browser doesn't, try exporting a fresh WAV with PCM audio."
+        },
+        {
+          "title": "Expect some bleed",
+          "body": "Vocal isolation can leave traces of instruments in the voice track. Listen closely when the source has effects such as reverb, which can blur the boundary between voice and backing."
+        },
+        {
+          "title": "Preserve the starting point",
+          "body": "If you bring the tracks into another app, place both at the same start time. Trimming silence from just one can shift it against the other."
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "When you need cloud processing",
+      "body": "Cloud songs are sold on paid plans only. A stronger cloud model does the work off your device; each cloud song sends your input to the site's server. See [how your file is handled](/privacy/).",
+      "items": [
+        {
+          "title": "Practice",
+          "body": "$9.99 a month, 25 cloud songs a month. $5 first month for new customers, then $9.99/month. Yearly: $99.90 a year, 25 cloud songs a month."
+        },
+        {
+          "title": "Setlist",
+          "body": "$19.99 a month, 120 cloud songs a month. Yearly: $199.90 a year, 120 cloud songs a month."
+        },
+        {
+          "title": "When your allowance is used",
+          "body": "You've used this month's cloud song allowance. Keep splitting on your device for free, or [compare plans](/pricing/) for a larger allowance."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready to split a song?",
+      "body": "[Split a song now](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Who runs Vocal Isolator?",
+      "answer": "It's an independent site run by its owner. Read [who the tool is for](/about/) if you're deciding whether it fits your practice routine."
+    },
+    {
+      "question": "Can I isolate just the lead singer?",
+      "answer": "No. The vocal result can contain backing singers and harmonies as well as the lead."
+    },
+    {
+      "question": "Can I publish the tracks?",
+      "answer": "Splitting a song doesn't give you permission to publish it. See the [terms of use](/terms/) before sharing a result."
+    },
+    {
+      "question": "Does the tool change the key?",
+      "answer": "No. If you need the song in a different key, do that in an audio editor."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocal Isolator",
+        "url": "https://site.example/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": 0,
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who runs Vocal Isolator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's an independent site run by its owner. Read who the tool is for if you're deciding whether it fits your practice routine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I isolate just the lead singer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The vocal result can contain backing singers and harmonies as well as the lead."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I publish the tracks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Splitting a song doesn't give you permission to publish it. See the terms of use before sharing a result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the tool change the key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. If you need the song in a different key, do that in an audio editor."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

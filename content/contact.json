@@ -1,0 +1,47 @@
+{
+  "title": "Vocal Isolator | Contact",
+  "description": "Contact Vocal Isolator about a song split, a feature request, a charge, or an audio privacy concern.",
+  "h1": "Contact Vocal Isolator",
+  "heroText": "Send a message through the form on this page. Include a reply email so the owner can get back to you. There's no fixed response time.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Choose the details that match your request. Leave out passwords and full card numbers.",
+      "items": [
+        {
+          "title": "A split went wrong",
+          "body": "Give your device, browser, input format and song length. Say what you expected and what happened, including the time in the track if you heard an issue."
+        },
+        {
+          "title": "A feature is missing",
+          "body": "Describe the task you were trying to finish and what you'd need from the split to finish it."
+        },
+        {
+          "title": "A plan or charge",
+          "body": "Include the account email, charge date and receipt reference if you have one. For billing requests, see [cancellations and refunds](/refunds/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Identify the account or cloud upload involved and say what you want removed. Read the [privacy policy](/privacy/) before sending any audio or personal details."
+        }
+      ]
+    },
+    {
+      "id": "support-scope",
+      "title": "What support covers",
+      "body": "It's an independent site run by its owner. Support can't give you permission to publish a remix or clear a track for commercial use."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Vocal Isolator",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Isolator"
+    }
+  }
+}

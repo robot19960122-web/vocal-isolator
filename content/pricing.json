@@ -1,0 +1,151 @@
+{
+  "title": "Vocal Isolator Pricing | Free, Practice and Setlist",
+  "description": "Compare Vocal Isolator plans for occasional practice, weekly rehearsals, and preparing a whole set. See billing and cancellation terms.",
+  "h1": "Vocal Isolator Pricing",
+  "heroText": "Split a song for free on your device. Practice and Setlist are coming soon.",
+  "ctas": [
+    {
+      "label": "Split a song for free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Monthly or yearly billing.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Free use runs on your own device with no sign-in and no count. Your file is never uploaded. Play and save both tracks as WAV files."
+        },
+        {
+          "title": "Practice",
+          "body": "$5 first month for new customers, then $9.99/month. 25 cloud songs a month. Take the processing off your device for weekly rehearsals."
+        },
+        {
+          "title": "Practice",
+          "body": "$8.33/month equivalent; billed $99.90 yearly. Save 16.7% against the regular monthly price. 25 cloud songs a month."
+        },
+        {
+          "title": "Setlist",
+          "body": "$19.99 a month. 120 cloud songs a month. Prepare a full rehearsal set in batches."
+        },
+        {
+          "title": "Setlist",
+          "body": "$16.66/month equivalent; billed $199.90 yearly. Save 16.7% against monthly billing. 120 cloud songs a month."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare plans",
+      "body": "Cloud songs are sold on paid plans only.",
+      "table": {
+        "caption": "Processing and preparation by plan",
+        "columns": [
+          "Feature",
+          "Free",
+          "Practice",
+          "Setlist"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Processing",
+              "On your device",
+              "Stronger cloud model",
+              "Stronger cloud model"
+            ],
+            "recordKey": "processing"
+          },
+          {
+            "cells": [
+              "Songs per batch",
+              "1",
+              "1",
+              "Up to 10"
+            ],
+            "recordKey": "batch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "All prices are in US dollars. Each song can be up to 6 minutes long."
+    },
+    {
+      "id": "trust",
+      "title": "About this site",
+      "body": "An independent site run by its owner. Secure checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What will I pay at checkout?",
+      "answer": "Checkout shows the first charge, applicable tax and renewal terms before you confirm. Buying a cloud plan includes sign-in, and each cloud song sends your input to the site's server. See the [privacy policy](/privacy/) for details."
+    },
+    {
+      "question": "What if I use my monthly allowance?",
+      "answer": "You can keep splitting on your device or move to a plan with a larger allowance. Yearly billing doesn't change how often the allowance renews."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Stop renewal online. Cancellation takes effect at the end of the paid period. See [cancellations and refunds](/refunds/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Cancellation doesn't automatically refund a charge. If the promised service isn't delivered, you can request a refund through the [contact form](/contact/). Your legal rights still apply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Vocal Isolator",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What will I pay at checkout?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout shows the first charge, applicable tax and renewal terms before you confirm. Buying a cloud plan includes sign-in, and each cloud song sends your input to the site's server. See the privacy policy for details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I use my monthly allowance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can keep splitting on your device or move to a plan with a larger allowance. Yearly billing doesn't change how often the allowance renews."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Stop renewal online. Cancellation takes effect at the end of the paid period. See cancellations and refunds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancellation doesn't automatically refund a charge. If the promised service isn't delivered, you can request a refund through the contact form. Your legal rights still apply."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
